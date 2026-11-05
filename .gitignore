@@ -1,0 +1,39 @@
+# Virtual environment
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Dataset files & databases (too large for git)
+data/*.db
+data/*.zip
+data/*.parquet
+data/*.tar.gz
+data/*.csv
+
+# Internal presentation drafts & report notes (kept local, not pushed)
+presentation/
+reports/
+
+# Temporary run outputs & caches (keep tracked figures)
+outputs/cache/
+*.pkl
+*.npy
+*.npz
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*-checkpoint.ipynb
