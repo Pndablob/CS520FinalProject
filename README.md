@@ -62,15 +62,46 @@ To verify database accessibility:
 python -c "from src.db import get_table_counts; print(get_table_counts())"
 ```
 
+The expected output for the GitSkills sample is:
+
+```
+{'mining_runs': 7, 'repos': 11841, 'artifact_siblings': 47829, 'artifacts': 29786}
+```
+
 ## Experiments
 
 ### Experiment 1: Concentration of Agent Skill Reuse (RQ1)
 
-*Objective:* Analyze how concentrated skill reuse is across repositories (dependency graphs, Gini coefficient, Pareto distributions).
+**Research question:** How concentrated is the reuse of agent skills across repositories?
+
+This experiment groups exact `file_sha` matches to measure how skills are reused across repositories. It reports Gini coefficients, HHI concentration scores, top-share/Pareto statistics, Lorenz curves, and a repository-skill dependency graph.
 
 ```bash
-# TODO: Add Experiment 1 execution command
+python experiments/exp1_skill_concentration.py
 ```
+
+#### Preliminary Results
+
+On the local sample database, the experiment analyzes **29,786 skill occurrences**, **13,000 distinct skill contents**, and **11,841 repositories**. The results show a long-tailed reuse pattern:
+
+| Metric | Result |
+|---|---:|
+| Skills reused across more than one repository | 2,854 (22.0%) |
+| Occurrences belonging to reused skills | 18,855 (63.3%) |
+| Skill occurrence Gini coefficient | 0.510 |
+| Repository portfolio Gini coefficient | 0.475 |
+
+#### Visualizations
+
+The concentration figure combines the log-scale occurrence distribution with Lorenz curves for skills and repositories.
+
+![Skill reuse concentration and Lorenz curves](experiments/figures/figure4_skill_concentration.png)
+
+The static dependency graph shows the most widely reused skills and the repositories containing them.
+
+![Skill-repository dependency graph](experiments/figures/figure5_skill_repository_graph.png)
+
+For exploration, open the [interactive skill-repository dependency graph](experiments/figures/interactive_skill_repository_graph.html). It supports zooming, panning, dragging, searching by repository, skill name, description, or SHA prefix, and clicking nodes to highlight direct dependencies. Hover over a skill to see its parsed name, description, and SHA prefix.
 
 ---
 
