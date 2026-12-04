@@ -177,10 +177,11 @@ AI detector scores are estimates of AI-like writing characteristics and do not p
 
 ### Experiment 3: Clone Detection and Genealogies (RQ3)
 
-*Objective:* Analyze whether agent skill copies exhibit classic code clone genealogy patterns:
-- **Type-1 Clones:** Exact byte-for-byte SHA-1 matches across repositories.
-- **Type-3 Clones:** Modified near-miss skills identified using pairwise vector similarity (default cosine threshold >= 0.80) and grouped into connected component clusters.
-- **Clone Genealogies:** Commit timeline ordering, author reuse patterns (intra-author vs. inter-author adoption), and cross-repository diffusion paths.
+*Objective:* Analyze whether agent skill copies follow code clone genealogy patterns across all `29,786` file occurrences and `12,878` qualifying deduplicated skills in `data/agent_skills_sample.db`:
+- **Type-1 Clones:** Exact byte-for-byte SHA-1 matches, separating cross-repo copying from intra-repo multi-harness duplication.
+- **Type-2 Clones:** Distinct SHA-1 files sharing an identical normalized instruction body after YAML frontmatter removal (frontmatter-only or formatting/URL edits).
+- **Type-3 Clones:** Modified near-miss skills detected via YAML-stripped TF-IDF similarity (chunked cosine $\ge 0.80$), threshold sensitivity ($\tau \in \{0.75, 0.80, 0.85, 0.90\}$), and `all-MiniLM-L6-v2` neural cross-validation.
+- **Clone Genealogies & Statistical Validation:** Two-tier temporal ordering (`first_commit_at` with verified `repo_created_at` baseline), verified ownership (`repos.owner`) and commit-author tracking, and Mann-Whitney U / $\chi^2$ / binomial significance tests.
 
 To run Experiment 3:
 
@@ -188,12 +189,23 @@ To run Experiment 3:
 python experiments/exp3_clone_genealogy.py
 ```
 
-#### Preliminary Results (Sample Dataset)
+#### Findings Summary (`agent_skills_sample.db`)
 
-- **Type-1 Duplication:** 56.4% of analyzed skill files are verbatim copies across repositories.
-- **Type-3 Clones:** Semantic clustering identified distinct clone families modifying canonical skill templates.
-- **Inter-Author Diffusion:** 92.1% of clone pairs crossed author boundaries.
+| Metric | Measured Result |
+|---|---:|
+| Total `SKILL.md` occurrences / unique SHA-1s | `29,786` / `13,000` (`56.4%` verbatim duplication) |
+| Cross-repo exact clones (`Type-1`) | `2,854` SHAs (`18,855` files; `83.8%` inter-owner, $p = 6.0 \times 10^{-312}$) |
+| Intra-repo multi-harness clones (`Type-1`) | `524` SHAs (`1,309` files across agent folders in 1 repo) |
+| Normalized-body clones (`Type-2`) | `39` groups (`85` SHAs, `56` pairs; `20` frontmatter-only edits) |
+| Near-miss modified clones (`Type-3`, $\ge 0.80$) | `4,766` pairs (`2,288` cross-repo; `252` connected families) |
+| Type-3 cross-repo ownership split | `61.3%` intra-owner (`1,402`) vs `38.7%` inter-owner (`886`, $p = 3.0 \times 10^{-27}$) |
+| Origin vs adopter stars (`Type-1`, $n=2,851$) | Median `11.0` vs `4.5` stars (Mann-Whitney $p = 6.4 \times 10^{-41}$) |
+| Does copying breed mutation? (`Type-1` $\rightarrow$ `Type-3`) | `33.0%` vs `25.2%` verbatim copy rate ($p = 3.5 \times 10^{-7}$) |
 
-| Type-1 Copy Distribution | Near-Miss Similarity Distribution | Clone Family Size Distribution |
+| Type-1 Copy Distribution | Near-Miss Similarity & Sensitivity | Clone Family Size Distribution |
 | :---: | :---: | :---: |
 | ![Figure 1](experiments/figures/figure1_type1_copy_distribution.png) | ![Figure 2](experiments/figures/figure2_near_miss_similarity_hist.png) | ![Figure 3](experiments/figures/figure3_clone_cluster_sizes.png) |
+
+| Genealogy, Popularity & Diffusion Span | Chronological Clone Family Case Study |
+| :---: | :---: |
+| ![Figure 10](experiments/figures/figure10_genealogy_diffusion.png) | ![Figure 11](experiments/figures/figure11_clone_family_case_study.png) |
