@@ -12,6 +12,7 @@ __pycache__/
 .pytest_cache/
 
 # Dataset files & databases (too large for git)
+data/gitskills_full/
 data/*.db
 data/*.zip
 data/*.parquet

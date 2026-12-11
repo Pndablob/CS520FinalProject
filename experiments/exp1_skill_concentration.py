@@ -270,27 +270,33 @@ def run_experiment_1(
         print(f"      Top 10 skills account for {skill_metrics['top_10_share']:.1%} of occurrences")
         print(f"[3/4] Repository portfolio concentration: Gini={repo_metrics['gini']:.3f}, HHI={repo_metrics['hhi']:.3f}")
 
-        fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
-        axes[0].hist(skill_reuse["occurrence_count"], bins=np.logspace(0, np.log10(max(skill_reuse["occurrence_count"])), 30), color="#2b5c8f", edgecolor="black")
-        axes[0].set_xscale("log")
-        axes[0].set_yscale("log")
-        axes[0].set_title("Occurrences per Distinct Skill")
-        axes[0].set_xlabel("Repository/file occurrences (log scale)")
-        axes[0].set_ylabel("Distinct skills (log scale)")
-        axes[0].grid(True, which="both", linestyle="--", alpha=0.4)
+        fig, axis = plt.subplots(figsize=(7, 5))
+        axis.hist(skill_reuse["occurrence_count"], bins=np.logspace(0, np.log10(max(skill_reuse["occurrence_count"])), 30), color="#2b5c8f", edgecolor="black")
+        axis.set_xscale("log")
+        axis.set_yscale("log")
+        axis.set_title("Occurrences per Distinct Skill")
+        axis.set_xlabel("Repository/file occurrences (log scale)")
+        axis.set_ylabel("Distinct skills (log scale)")
+        axis.grid(True, which="both", linestyle="--", alpha=0.4)
+        fig.tight_layout()
+        occurrence_path = os.path.join(output_dir, "figure1_occurrences_per_skill.png")
+        fig.savefig(occurrence_path, dpi=300)
+        plt.close(fig)
+
         population, cumulative = _lorenz(skill_reuse["occurrence_count"])
         repo_population, repo_cumulative = _lorenz(repo_portfolios["distinct_skill_count"])
-        axes[1].plot(population, cumulative, label=f"Skills (Gini {skill_metrics['gini']:.2f})")
-        axes[1].plot(repo_population, repo_cumulative, label=f"Repositories (Gini {repo_metrics['gini']:.2f})")
-        axes[1].plot([0, 1], [0, 1], "k--", linewidth=1, label="Equal distribution")
-        axes[1].set_title("Lorenz Curves")
-        axes[1].set_xlabel("Cumulative population")
-        axes[1].set_ylabel("Cumulative share of reuse")
-        axes[1].legend(fontsize=8)
-        axes[1].grid(True, linestyle="--", alpha=0.4)
+        fig, axis = plt.subplots(figsize=(7, 5))
+        axis.plot(population, cumulative, label=f"Skills (Gini {skill_metrics['gini']:.2f})")
+        axis.plot(repo_population, repo_cumulative, label=f"Repositories (Gini {repo_metrics['gini']:.2f})")
+        axis.plot([0, 1], [0, 1], "k--", linewidth=1, label="Equal distribution")
+        axis.set_title("Lorenz Curves")
+        axis.set_xlabel("Cumulative population")
+        axis.set_ylabel("Cumulative share of reuse")
+        axis.legend(fontsize=8)
+        axis.grid(True, linestyle="--", alpha=0.4)
         fig.tight_layout()
-        concentration_path = os.path.join(output_dir, "figure4_skill_concentration.png")
-        fig.savefig(concentration_path, dpi=300)
+        lorenz_path = os.path.join(output_dir, "figure2_lorenz_curves.png")
+        fig.savefig(lorenz_path, dpi=300)
         plt.close(fig)
 
         graph = build_reuse_graph(conn, skill_reuse, top_skills=top_skills)
@@ -307,7 +313,7 @@ def run_experiment_1(
         plt.title(f"Top {top_skills} Reused Skills and Their Repositories")
         plt.axis("off")
         plt.legend()
-        graph_path = os.path.join(output_dir, "figure5_skill_repository_graph.png")
+        graph_path = os.path.join(output_dir, "figure3_skill_repository_graph.png")
         plt.tight_layout()
         plt.savefig(graph_path, dpi=300)
         plt.close()
@@ -333,7 +339,7 @@ We aggregate exact `file_sha` matches as the same skill content and count both f
 | Occurrences per skill | {skill_metrics['gini']:.3f} | {skill_metrics['hhi']:.3f} | {skill_metrics['top_1_share']:.1%} | {skill_metrics['top_5_share']:.1%} | {skill_metrics['top_10_share']:.1%} | {int(skill_metrics['top_80_count']):,} ({skill_metrics['top_80_percent']:.1%}) |
 | Distinct skills per repository | {repo_metrics['gini']:.3f} | {repo_metrics['hhi']:.3f} | {repo_metrics['top_1_share']:.1%} | {repo_metrics['top_5_share']:.1%} | {repo_metrics['top_10_share']:.1%} | {int(repo_metrics['top_80_count']):,} ({repo_metrics['top_80_percent']:.1%}) |
 
-HHI is the sum of squared shares and ranges from near zero to one; higher values indicate concentration. The Lorenz curves and top-skill repository graph are saved as `figure4_skill_concentration.png` and `figure5_skill_repository_graph.png`. An interactive searchable and zoomable version is saved as `interactive_skill_repository_graph.html`.
+HHI is the sum of squared shares and ranges from near zero to one; higher values indicate concentration. Occurrence counts, Lorenz curves, and the top-skill repository graph are saved as `figure1_occurrences_per_skill.png`, `figure2_lorenz_curves.png`, and `figure3_skill_repository_graph.png`. An interactive searchable and zoomable version is saved as `interactive_skill_repository_graph.html`.
 
 ## Most Reused Skill Contents
 | SHA-1 prefix | Occurrences | Repositories |

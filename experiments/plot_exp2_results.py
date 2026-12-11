@@ -10,10 +10,10 @@ By default, reads:
     exp2_results_full/exp2_exact_reuse_and_forks.csv
 
 Writes:
-    experiments/figures/figure6_ai_detection_distribution.png
-    experiments/figures/figure7_text_similarity_distribution.png
-    experiments/figures/figure8_exact_reuse_spread.png
-    experiments/figures/figure9_reuse_mechanisms.png
+    experiments/figures/figure4_ai_detection_distribution.png
+    experiments/figures/figure5_text_similarity_distribution.png
+    experiments/figures/figure6_exact_reuse_spread.png
+    experiments/figures/figure7_reuse_mechanisms.png
 """
 
 import argparse
@@ -57,7 +57,7 @@ def save_ai_distribution(results_dir: Path, figures_dir: Path) -> None:
     ax.set_ylabel("Number of skill documents")
     ax.set_xlim(0, 100)
     fig.tight_layout()
-    fig.savefig(figures_dir / "figure6_ai_detection_distribution.png", dpi=200)
+    fig.savefig(figures_dir / "figure4_ai_detection_distribution.png", dpi=200)
     plt.close(fig)
 
 
@@ -78,7 +78,7 @@ def save_similarity_distribution(results_dir: Path, figures_dir: Path) -> None:
     ax.set_ylabel("Number of candidate pairs")
     ax.set_xlim(0.8, 1.0)
     fig.tight_layout()
-    fig.savefig(figures_dir / "figure7_text_similarity_distribution.png", dpi=200)
+    fig.savefig(figures_dir / "figure5_text_similarity_distribution.png", dpi=200)
     plt.close(fig)
 
 
@@ -99,7 +99,7 @@ def save_exact_reuse_spread(results_dir: Path, figures_dir: Path) -> None:
     ax.set_xlabel("Number of repositories sharing an exact skill hash")
     ax.set_ylabel("Number of distinct skill hashes")
     fig.tight_layout()
-    fig.savefig(figures_dir / "figure8_exact_reuse_spread.png", dpi=200)
+    fig.savefig(figures_dir / "figure6_exact_reuse_spread.png", dpi=200)
     plt.close(fig)
 
 
@@ -155,7 +155,7 @@ def save_reuse_mechanisms(results_dir: Path, figures_dir: Path) -> None:
             textcoords="offset points",
         )
     fig.tight_layout()
-    fig.savefig(figures_dir / "figure9_reuse_mechanisms.png", dpi=200)
+    fig.savefig(figures_dir / "figure7_reuse_mechanisms.png", dpi=200)
     plt.close(fig)
 
 
@@ -173,7 +173,7 @@ def main() -> None:
         "--figures-dir",
         type=Path,
         default=None,
-        help="Directory where Figures 6-9 will be saved.",
+        help="Directory where Figures 4-7 will be saved.",
     )
     args = parser.parse_args()
 
@@ -183,16 +183,16 @@ def main() -> None:
     figures_dir.mkdir(parents=True, exist_ok=True)
 
     save_ai_distribution(results_dir, figures_dir)
-    print("Created figure6_ai_detection_distribution.png")
+    print("Created figure4_ai_detection_distribution.png")
 
     save_similarity_distribution(results_dir, figures_dir)
-    print("Created figure7_text_similarity_distribution.png")
+    print("Created figure5_text_similarity_distribution.png")
 
     save_exact_reuse_spread(results_dir, figures_dir)
-    print("Created figure8_exact_reuse_spread.png")
+    print("Created figure6_exact_reuse_spread.png")
 
     save_reuse_mechanisms(results_dir, figures_dir)
-    print("Created figure9_reuse_mechanisms.png")
+    print("Created figure7_reuse_mechanisms.png")
 
     print(f"\nAll Experiment 2 figures saved to: {figures_dir}")
 

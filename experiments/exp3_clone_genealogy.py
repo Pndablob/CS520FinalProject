@@ -412,7 +412,7 @@ def save_all_figures(
     case_studies: Dict[str, Any],
     threshold: float,
 ) -> List[str]:
-    """Generates and saves Figures 1-3 (updated full sample) and Figures 10-11 (genealogy & case study)."""
+    """Generates and saves Figures 8-10 (clone analysis) and Figures 11-12 (genealogy)."""
     saved_paths = []
     plt.rcParams.update({"axes.edgecolor": "#444444", "axes.linewidth": 0.8})
 
@@ -471,10 +471,10 @@ def save_all_figures(
         )
     axes[1].set_ylim(top=max(sha_vals) * 2.8)
     fig.tight_layout()
-    p1 = os.path.join(output_dir, "figure1_type1_copy_distribution.png")
-    fig.savefig(p1, dpi=300)
+    p8 = os.path.join(output_dir, "figure8_type1_copy_distribution.png")
+    fig.savefig(p8, dpi=300)
     plt.close(fig)
-    saved_paths.append(p1)
+    saved_paths.append(p8)
 
     # --- Figure 2: Near-Miss Similarity Histogram & Threshold Sensitivity ---
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8))
@@ -508,10 +508,10 @@ def save_all_figures(
         lines = l1 + l2
         ax_l.legend(lines, [l.get_label() for l in lines], loc="upper right", fontsize=8.5)
     fig.tight_layout()
-    p2 = os.path.join(output_dir, "figure2_near_miss_similarity_hist.png")
-    fig.savefig(p2, dpi=300)
+    p9 = os.path.join(output_dir, "figure9_near_miss_similarity_hist.png")
+    fig.savefig(p9, dpi=300)
     plt.close(fig)
-    saved_paths.append(p2)
+    saved_paths.append(p9)
 
     # --- Figure 3: Clone Cluster Sizes (Type-2 + Type-3) ---
     fig, ax = plt.subplots(figsize=(9, 4.8))
@@ -546,12 +546,12 @@ def save_all_figures(
                 ax.annotate(f"{int(h)}", (bar.get_x() + bar.get_width() / 2, h),
                             xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
     fig.tight_layout()
-    p3 = os.path.join(output_dir, "figure3_clone_cluster_sizes.png")
-    fig.savefig(p3, dpi=300)
+    p10 = os.path.join(output_dir, "figure10_clone_cluster_sizes.png")
+    fig.savefig(p10, dpi=300)
     plt.close(fig)
-    saved_paths.append(p3)
+    saved_paths.append(p10)
 
-    # --- Figure 10: Genealogy, Ownership Diffusion & Repository Popularity Asymmetry ---
+    # --- Figure 11: Genealogy, Ownership Diffusion & Repository Popularity Asymmetry ---
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.8))
 
     # Panel A: Inter-owner vs Intra-owner across cross-repo Type-1 groups and Type-3 pairs
@@ -640,12 +640,12 @@ def save_all_figures(
     axes[2].grid(True, ls="--", alpha=0.4)
 
     fig.tight_layout()
-    p10 = os.path.join(output_dir, "figure10_genealogy_diffusion.png")
-    fig.savefig(p10, dpi=300)
+    p11 = os.path.join(output_dir, "figure11_genealogy_diffusion.png")
+    fig.savefig(p11, dpi=300)
     plt.close(fig)
-    saved_paths.append(p10)
+    saved_paths.append(p11)
 
-    # --- Figure 11: Concrete Type-3 Clone Family Genealogy Visualization ---
+    # --- Figure 12: Concrete Type-3 Clone Family Genealogy Visualization ---
     if "type3_family" in case_studies:
         fam = case_studies["type3_family"]
         members = fam["members"][:8]
@@ -754,10 +754,10 @@ def save_all_figures(
         ax.set_ylim(-0.95, 0.95)
         ax.axis("off")
         fig.tight_layout()
-        p11 = os.path.join(output_dir, "figure11_clone_family_case_study.png")
-        fig.savefig(p11, dpi=300)
+        p12 = os.path.join(output_dir, "figure12_clone_family_case_study.png")
+        fig.savefig(p12, dpi=300)
         plt.close(fig)
-        saved_paths.append(p11)
+        saved_paths.append(p12)
 
     return saved_paths
 
@@ -784,7 +784,7 @@ def write_findings_report(
         "# Experiment 3 Final Findings: Agent Skill Clones & Genealogies",
         "**Course:** CS 520 Final Project  ",
         "**Research Question (RQ3):** *Do skill copies follow the genealogy patterns known from code clones?*  ",
-        f"**Dataset:** MSR 2027 GitSkills Sample (`agent_skills_sample.db`)  ",
+        "**Dataset:** MSR 2027 GitSkills Sample (`agent_skills_sample.db`)  ",
         f"**Generated:** {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}",
         "",
         "## 1. Core Summary Metrics (Full Sample Coverage)",

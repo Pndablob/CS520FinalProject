@@ -93,13 +93,17 @@ On the local sample database, the experiment analyzes **29,786 skill occurrences
 
 #### Visualizations
 
-The concentration figure combines the log-scale occurrence distribution with Lorenz curves for skills and repositories.
+The occurrence distribution shows how frequently each distinct skill content appears, using logarithmic axes to make the long tail visible.
 
-![Skill reuse concentration and Lorenz curves](experiments/figures/figure4_skill_concentration.png)
+![Figure 1: Occurrences per distinct skill](experiments/figures/figure1_occurrences_per_skill.png)
+
+The Lorenz curves compare how unevenly occurrences are distributed across skill contents and how distinct skill contents are distributed across repositories. The dashed diagonal represents perfect equality.
+
+![Figure 2: Lorenz curves for skill reuse and repository portfolios](experiments/figures/figure2_lorenz_curves.png)
 
 The static dependency graph shows the most widely reused skills and the repositories containing them.
 
-![Skill-repository dependency graph](experiments/figures/figure5_skill_repository_graph.png)
+![Figure 3: Skill-repository dependency graph](experiments/figures/figure3_skill_repository_graph.png)
 
 For exploration, open the [interactive skill-repository dependency graph](experiments/figures/interactive_skill_repository_graph.html). It supports zooming, panning, dragging, searching by repository, skill name, description, or SHA prefix, and clicking nodes to highlight direct dependencies. Hover over a skill to see its parsed name, description, and SHA prefix.
 
@@ -155,19 +159,19 @@ python experiments/plot_exp2_results.py
 
 The AI detection score distribution shows the range of AI-likelihood scores assigned to the analyzed skill documents.
 
-![AI detection score distribution](experiments/figures/figure6_ai_detection_distribution.png)
+![Figure 4: AI detection score distribution](experiments/figures/figure4_ai_detection_distribution.png)
 
 The text similarity distribution shows cosine similarity scores for candidate pairs of skill documents across repositories.
 
-![Text similarity distribution](experiments/figures/figure7_text_similarity_distribution.png)
+![Figure 5: Text similarity distribution](experiments/figures/figure5_text_similarity_distribution.png)
 
 The exact reuse distribution shows how many repositories share each identical skill content hash.
 
-![Exact reuse spread](experiments/figures/figure8_exact_reuse_spread.png)
+![Figure 6: Exact reuse spread](experiments/figures/figure6_exact_reuse_spread.png)
 
 The reuse mechanisms figure summarizes fork-status evidence among repository-skill records identified through exact content reuse.
 
-![Reuse mechanisms](experiments/figures/figure9_reuse_mechanisms.png)
+![Figure 7: Reuse mechanisms](experiments/figures/figure7_reuse_mechanisms.png)
 
 #### Limitations
 
@@ -204,8 +208,8 @@ python experiments/exp3_clone_genealogy.py
 
 | Type-1 Copy Distribution | Near-Miss Similarity & Sensitivity | Clone Family Size Distribution |
 | :---: | :---: | :---: |
-| ![Figure 1](experiments/figures/figure1_type1_copy_distribution.png) | ![Figure 2](experiments/figures/figure2_near_miss_similarity_hist.png) | ![Figure 3](experiments/figures/figure3_clone_cluster_sizes.png) |
+| ![Figure 8](experiments/figures/figure8_type1_copy_distribution.png) | ![Figure 9](experiments/figures/figure9_near_miss_similarity_hist.png) | ![Figure 10](experiments/figures/figure10_clone_cluster_sizes.png) |
 
 | Genealogy, Popularity & Diffusion Span | Chronological Clone Family Case Study |
 | :---: | :---: |
-| ![Figure 10](experiments/figures/figure10_genealogy_diffusion.png) | ![Figure 11](experiments/figures/figure11_clone_family_case_study.png) |
+| ![Figure 11](experiments/figures/figure11_genealogy_diffusion.png) | ![Figure 12](experiments/figures/figure12_clone_family_case_study.png) |
