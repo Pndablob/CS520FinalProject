@@ -90,7 +90,12 @@ def _lorenz(values: pd.Series) -> Tuple[np.ndarray, np.ndarray]:
 
 def build_reuse_graph(conn, skill_reuse: pd.DataFrame, top_skills: int = 20) -> nx.Graph:
     """Build a readable top-skill/top-repository projection of the dependency graph."""
-    selected = set(skill_reuse.nlargest(top_skills, "repo_count")["file_sha"])
+    selected = set(
+        skill_reuse.sort_values(
+            ["repo_count", "occurrence_count", "file_sha"],
+            ascending=[False, False, True],
+        ).head(top_skills)["file_sha"]
+    )
     if not selected:
         return nx.Graph()
     rows = conn.execute(
@@ -270,14 +275,25 @@ def run_experiment_1(
         print(f"      Top 10 skills account for {skill_metrics['top_10_share']:.1%} of occurrences")
         print(f"[3/4] Repository portfolio concentration: Gini={repo_metrics['gini']:.3f}, HHI={repo_metrics['hhi']:.3f}")
 
-        fig, axis = plt.subplots(figsize=(7, 5))
-        axis.hist(skill_reuse["occurrence_count"], bins=np.logspace(0, np.log10(max(skill_reuse["occurrence_count"])), 30), color="#2b5c8f", edgecolor="black")
+        occurrence_counts = skill_reuse["occurrence_count"].astype(int)
+        thresholds = np.arange(1, occurrence_counts.max() + 1)
+        survival_percentages = np.array([(occurrence_counts >= threshold).mean() * 100 for threshold in thresholds])
+
+        fig, axis = plt.subplots(figsize=(8, 5.5))
+        axis.step(thresholds, survival_percentages, where="post", color="#2b5c8f", linewidth=2)
         axis.set_xscale("log")
         axis.set_yscale("log")
-        axis.set_title("Occurrences per Distinct Skill")
-        axis.set_xlabel("Repository/file occurrences (log scale)")
-        axis.set_ylabel("Distinct skills (log scale)")
+        axis.set_title("Skill Reuse Frequency (Complementary Cumulative Distribution)")
+        axis.set_xlabel("Minimum occurrences per distinct skill (log scale)")
+        axis.set_ylabel("Skills occurring at least this often (%)")
         axis.grid(True, which="both", linestyle="--", alpha=0.4)
+        axis.text(
+            0.97, 0.95,
+            f"{(occurrence_counts == 1).mean():.1%} appear once",
+            transform=axis.transAxes,
+            ha="right", va="top",
+            bbox={"boxstyle": "round,pad=0.3", "facecolor": "white", "edgecolor": "#b8c2cc"},
+        )
         fig.tight_layout()
         occurrence_path = os.path.join(output_dir, "figure1_occurrences_per_skill.png")
         fig.savefig(occurrence_path, dpi=300)

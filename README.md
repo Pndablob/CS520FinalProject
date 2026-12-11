@@ -91,7 +91,7 @@ The experiment analyzes **29,786 skill occurrences**, **13,000 distinct skill co
 
 #### Visualizations
 
-The occurrence distribution shows how frequently each distinct skill content appears, using logarithmic axes to make the long tail visible.
+Figure 1 is a log-log complementary cumulative distribution: for each threshold, it shows the percentage of distinct skill contents occurring at least that many times. This exposes the long tail without histogram binning; the annotation highlights the share that appears once.
 
 ![Figure 1: Occurrences per distinct skill](experiments/figures/figure1_occurrences_per_skill.png)
 
@@ -102,6 +102,33 @@ The Lorenz curves compare how unevenly occurrences are distributed across skill 
 The static dependency graph shows the most widely reused skills and the repositories containing them.
 
 ![Figure 3: Skill-repository dependency graph](experiments/figures/figure3_skill_repository_graph.png)
+
+#### Top 20 Reused Skills
+
+Ranked by the number of distinct repositories containing each exact skill (`file_sha`); occurrence count breaks ties.
+
+| Rank | Skill | SHA prefix | Repositories | Occurrences |
+|---:|---|---|---:|---:|
+| 1 | shadcn | `016f824d1797` | 132 | 153 |
+| 2 | vercel-react-best-practices | `01a98e95f73c` | 128 | 188 |
+| 3 | minecraft-modpack-server | `0164f7ed9b61` | 99 | 170 |
+| 4 | Writing Hookify Rules | `008168a4c9e1` | 95 | 171 |
+| 5 | energy-procurement | `0145815d0973` | 93 | 101 |
+| 6 | caveman-compress | `00ce4543b2fb` | 81 | 101 |
+| 7 | x-twitter-scraper | `01a2745918f0` | 74 | 115 |
+| 8 | security-ownership-map | `0164d0d88098` | 72 | 79 |
+| 9 | hybrid-cloud-architect | `018a21f6ed74` | 62 | 103 |
+| 10 | reverse-engineer | `0096f521cf07` | 61 | 97 |
+| 11 | openspec-verify-change | `00d0532c9f74` | 60 | 89 |
+| 12 | skill-optimizer | `015758bd1497` | 60 | 72 |
+| 13 | obsidian-cli | `0046c45abc11` | 60 | 65 |
+| 14 | memory-forensics | `0039327c41dd` | 59 | 101 |
+| 15 | hyperframes-registry | `005666575869` | 59 | 72 |
+| 16 | api-security-testing | `0025fa29925f` | 58 | 93 |
+| 17 | varlock-claude-skill | `0132aa14dae7` | 58 | 91 |
+| 18 | ponytail-gain | `012e37b6bf31` | 57 | 64 |
+| 19 | angular-migration | `011ff902030b` | 56 | 101 |
+| 20 | python-performance-optimization | `00111ac71c66` | 56 | 87 |
 
 For exploration, open the [interactive skill-repository dependency graph](experiments/figures/interactive_skill_repository_graph.html). It supports zooming, panning, dragging, searching by repository, skill name, description, or SHA prefix, and clicking nodes to highlight direct dependencies. Hover over a skill to see its parsed name, description, and SHA prefix.
 
