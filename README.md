@@ -52,9 +52,7 @@ pip install -r requirements.txt
 
 ### 2. Dataset
 
-For development, testing, and preliminary evaluation (mid-point milestone), the pipeline runs on the official MSR 2027 GitSkills sample database (`data/agent_skills_sample.db`), which contains ~29.8k skill occurrences and 11.8k repositories with schema identical to the full dataset.
-
-For final scaling, the full dataset (3.8M records across 282k repositories, ~41 GB) is available at [mvaccargiu/gitskills on Hugging Face](https://huggingface.co/datasets/mvaccargiu/gitskills).
+The completed analyses use the official MSR 2027 GitSkills sample database (`data/agent_skills_sample.db`), containing 13,000 distinct skill contents across 29,786 file occurrences and 11,841 repositories. The full dataset contains about 3.8 million files across 282,200 repositories (~41 GB), but running the complete experiments at that scale was not feasible with our available computation. We treat the official deterministic sample as representative of the full dataset for this project; results below are final sample-based findings, not measurements computed over the full corpus. The full dataset remains available at [mvaccargiu/gitskills on Hugging Face](https://huggingface.co/datasets/mvaccargiu/gitskills).
 
 To verify database accessibility:
 
@@ -80,9 +78,9 @@ This experiment groups exact `file_sha` matches to measure how skills are reused
 python experiments/exp1_skill_concentration.py
 ```
 
-#### Preliminary Results
+#### Final Findings (Representative Sample)
 
-On the local sample database, the experiment analyzes **29,786 skill occurrences**, **13,000 distinct skill contents**, and **11,841 repositories**. The results show a long-tailed reuse pattern:
+The experiment analyzes **29,786 skill occurrences**, **13,000 distinct skill contents**, and **11,841 repositories** from the representative sample. The results show a long-tailed reuse pattern:
 
 | Metric | Result |
 |---|---:|
