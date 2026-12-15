@@ -18,17 +18,20 @@ This project analyzes the reuse and diffusion of LLM agent skills using the MSR 
 ```
 .
 ├── data/
-│   ├── README.md                  # Dataset schema, source links, and local setup
-│   └── agent_skills_sample.db     # SQLite sample database (ignored in git)
+│   ├── README.md                               # Dataset schema, source links, and local setup
+│   └── agent_skills_sample.db                  # SQLite sample database (download it; see Setup step 2)
 ├── src/
 │   ├── __init__.py
-│   ├── db.py                      # Database access and query utilities
-│   ├── preprocessing.py           # YAML frontmatter and instruction text normalization
-│   ├── clone_detection.py         # Clone detection and clustering algorithms
-│   └── genealogy.py               # Lineage tracing and diffusion tracking
+│   ├── db.py                                   # Database access and query utilities
+│   ├── preprocessing.py                        # YAML frontmatter and instruction text normalization
+│   ├── clone_detection.py                      # Clone detection and clustering algorithms
+│   └── genealogy.py                            # Lineage tracing and diffusion tracking
 ├── experiments/
-│   ├── exp3_clone_genealogy.py    # Experiment 3 runner (RQ3)
-│   └── figures/                   # Output plots generated from experiments
+│   ├── exp1_skill_concentration.py             # Experiment 1 runner (RQ1)
+│   ├── exp2_provenance_movement_checkpoint.py  # Experiment 2 runner (RQ2)
+│   ├── plot_exp2_results.py                    # Experiment 2 plotting script
+│   ├── exp3_clone_genealogy.py                 # Experiment 3 runner (RQ3)
+│   └── figures/                                # Output plots generated from experiments
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -52,7 +55,24 @@ pip install -r requirements.txt
 
 ### 2. Dataset
 
-The completed analyses use the official MSR 2027 GitSkills sample database (`data/agent_skills_sample.db`), containing 13,000 distinct skill contents across 29,786 file occurrences and 11,841 repositories. The full dataset contains about 3.8 million files across 282,200 repositories (~41 GB), but running the complete experiments at that scale was not feasible with our available computation. We treat the official deterministic sample as representative of the full dataset for this project; results below are final sample-based findings, not measurements computed over the full corpus. The full dataset remains available at [mvaccargiu/gitskills on Hugging Face](https://huggingface.co/datasets/mvaccargiu/gitskills).
+All analyses use only the official MSR 2027 GitSkills sample, a single SQLite file (`agent_skills_sample.db`). It contains 13,000 distinct skill contents across 29,786 file occurrences and 11,841 repositories. The database is **not** stored in this repository (`data/*.db` is git-ignored), so download it before running anything.
+
+**Option A: command line.** Run this from the project root:
+
+```bash
+git clone https://github.com/giuseppedestefanis/gitskills-sample.git
+unzip gitskills-sample/agent_skills_sample.zip -d data/
+```
+
+**Option B: browser.** Open [giuseppedestefanis/gitskills-sample](https://github.com/giuseppedestefanis/gitskills-sample), download `agent_skills_sample.zip`, and extract it into this project's `data/` folder.
+
+Either way, the database should end up at:
+
+```
+data/agent_skills_sample.db
+```
+
+The full dataset contains about 3.8 million files across 282,200 repositories (~41 GB). Running the complete experiments at that scale was not feasible with our available computation. We treat the official deterministic sample as representative of the full dataset for this project; results below are final sample-based findings, not measurements computed over the full corpus. You do not need the full dataset to reproduce our results, but it remains available at [mvaccargiu/gitskills on Hugging Face](https://huggingface.co/datasets/mvaccargiu/gitskills).
 
 To verify database accessibility:
 
